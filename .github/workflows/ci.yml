@@ -42,11 +42,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew testDebugUnitTest assembleRelease bundleRelease
 
-      - name: Upload signed build artifacts
-        if: env.KEYSTORE_PATH != ''
+      - name: Upload release build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: kilomote-release
+          name: kilomote-release${{ env.KEYSTORE_PATH == '' && '-unsigned' || '' }}
           path: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/bundle/release/*.aab

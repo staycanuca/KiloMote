@@ -50,4 +50,6 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. To inst
 
 For a release APK and Android App Bundle, run `./gradlew assembleRelease bundleRelease`. Set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` to use your release key. Without signing credentials, release builds produce unsigned artifacts. Google Play requires an AAB signed with the app’s upload key.
 
+GitHub Actions uploads the release APK and AAB on each successful build. Find them under the workflow run’s **Artifacts** section; builds without signing credentials are uploaded as `kilomote-release-unsigned`.
+
 The main branch uses Jetpack Compose with Material 3 for the remote screen and a Kotlin WebSocket client. [UI](app/src/main/java/com/kilomote/tv/ui) · [Networking](app/src/main/java/com/kilomote/tv/net) · [Protocol tests](app/src/test/java/com/kilomote/tv/net) · [CI workflow](.github/workflows/ci.yml)
