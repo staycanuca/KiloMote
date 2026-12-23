@@ -15,15 +15,17 @@
     <color name="fg_muted">#94A3B8</color>
 
     <!-- Accents & Status -->
-    <color name="accent_crimson">#E11D48</color>
-    <color name="accent_crimson_light">#F43F5E</color>
-    <color name="accent_crimson_container">#361826</color>
+    <color name="accent_primary">#A8C7FA</color>
+    <color name="on_accent">#0A305F</color>
+    <color name="accent_primary_light">#D3E3FD</color>
+    <color name="accent_primary_container">#1E3A5F</color>
+    <color name="launcher_bg">#2B5BB5</color>
     <color name="accent_cyan">#38BDF8</color>
     <color name="accent_cyan_container">#162C3D</color>
     <color name="status_green">#22C55E</color>
     <color name="status_amber">#F59E0B</color>
 
     <!-- Playing Highlight -->
-    <color name="playing_row">#2F1724</color>
-    <color name="playing_text">#FDA4AF</color>
+    <color name="playing_row">#16243A</color>
+    <color name="playing_text">#D3E3FD</color>
 </resources>

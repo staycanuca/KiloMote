@@ -57,7 +57,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                app:cardBackgroundColor="@color/accent_crimson_container"
+                app:cardBackgroundColor="@color/accent_primary_container"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp">
 

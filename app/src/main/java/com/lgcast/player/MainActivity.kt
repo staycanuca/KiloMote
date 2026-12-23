@@ -961,7 +961,7 @@ class MainActivity : AppCompatActivity() {
             d.chipSharedMe to DriveSection.SHARED_WITH_ME,
         ).forEach { (btn, sec) ->
             val on = sec == driveSection
-            btn.backgroundTintList = ColorStateList.valueOf(getColor(if (on) R.color.accent_crimson_container else R.color.bg_card))
+            btn.backgroundTintList = ColorStateList.valueOf(getColor(if (on) R.color.accent_primary_container else R.color.bg_card))
             btn.setTextColor(getColor(if (on) R.color.playing_text else R.color.fg_secondary))
         }
     }
@@ -1351,7 +1351,7 @@ class MainActivity : AppCompatActivity() {
 
         fun refreshModeButtons(mode: String) {
             val isKodi = mode.equals("KODI", true)
-            b.tvModeDlna.setBackgroundColor(getColor(if (!isKodi) R.color.accent_crimson_container else R.color.bg_card))
+            b.tvModeDlna.setBackgroundColor(getColor(if (!isKodi) R.color.accent_primary_container else R.color.bg_card))
             b.tvModeDlna.setTextColor(getColor(if (!isKodi) R.color.playing_text else R.color.fg_secondary))
             b.tvModeKodi.setBackgroundColor(getColor(if (isKodi) R.color.accent_cyan_container else R.color.bg_card))
             b.tvModeKodi.setTextColor(getColor(if (isKodi) R.color.accent_cyan else R.color.fg_secondary))
@@ -1692,7 +1692,7 @@ class MainActivity : AppCompatActivity() {
             val ctx = h.b.root.context
             h.b.epNum.text = if (active) "▶" else ep.index.toString()
             h.b.epNum.setTextColor(ctx.getColor(if (active) R.color.playing_text else R.color.fg_muted))
-            h.b.epNum.setBackgroundColor(ctx.getColor(if (active) R.color.accent_crimson_container else R.color.bg_surface))
+            h.b.epNum.setBackgroundColor(ctx.getColor(if (active) R.color.accent_primary_container else R.color.bg_surface))
             h.b.epTitle.text = ep.title
             h.b.epTitle.setTextColor(ctx.getColor(if (active) R.color.playing_text else R.color.fg_primary))
             val src = when {
@@ -1705,7 +1705,7 @@ class MainActivity : AppCompatActivity() {
             val resumeTxt = if (savedSec >= 10) " • Resume ${MediaUtils.formatHms(savedSec)}" else ""
             h.b.epMeta.text = "$src • $fmt$resumeTxt"
             h.b.itemCard.setCardBackgroundColor(ctx.getColor(if (active) R.color.playing_row else R.color.bg_card))
-            h.b.itemCard.strokeColor = ctx.getColor(if (active) R.color.accent_crimson else R.color.border_subtle)
+            h.b.itemCard.strokeColor = ctx.getColor(if (active) R.color.accent_primary else R.color.border_subtle)
             h.b.itemCard.strokeWidth = if (active) 2 else 1
             h.b.root.setOnClickListener { onPlay(ep) }
             h.b.epMore.setOnClickListener { onMore(ep, it) }
@@ -1747,7 +1747,7 @@ class MainActivity : AppCompatActivity() {
             h.b.plCount.text = "${tab.episodes.size} items • $badge"
             h.b.plCard.setCardBackgroundColor(ctx.getColor(if (isViewing) R.color.bg_card_elevated else R.color.bg_surface))
             h.b.plCard.strokeWidth = if (isViewing) 3 else 1
-            h.b.plCard.strokeColor = ctx.getColor(if (isViewing) R.color.accent_crimson else R.color.border_subtle)
+            h.b.plCard.strokeColor = ctx.getColor(if (isViewing) R.color.accent_primary else R.color.border_subtle)
             h.b.root.setOnClickListener { onSelect(tab) }
             h.b.plMore.setOnClickListener { onMore(tab, it) }
         }
@@ -1793,7 +1793,7 @@ class MainActivity : AppCompatActivity() {
             )
             val tint = getIconTint(ctx, item.isDir)
             h.b.drIcon.imageTintList = ColorStateList.valueOf(tint)
-            h.b.drIconBox.setCardBackgroundColor(ctx.getColor(if (item.isDir) R.color.accent_cyan_container else R.color.accent_crimson_container))
+            h.b.drIconBox.setCardBackgroundColor(ctx.getColor(if (item.isDir) R.color.accent_cyan_container else R.color.accent_primary_container))
             h.b.root.setOnClickListener { onClick(item) }
             h.b.drMore.setOnClickListener { onMore(item, it) }
         }

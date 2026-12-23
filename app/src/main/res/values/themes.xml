@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.LGCastPlayer" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/accent_crimson</item>
-        <item name="colorOnPrimary">@color/fg_primary</item>
-        <item name="colorPrimaryContainer">@color/accent_crimson_container</item>
+        <item name="colorPrimary">@color/accent_primary</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent_primary_container</item>
         <item name="colorOnPrimaryContainer">@color/playing_text</item>
         <item name="colorSecondary">@color/accent_cyan</item>
         <item name="colorSecondaryContainer">@color/accent_cyan_container</item>
@@ -43,13 +43,13 @@
     </style>
 
     <style name="Widget.LGCast.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent_crimson_container</item>
+        <item name="android:color">@color/accent_primary_container</item>
         <item name="android:width">64dp</item>
         <item name="android:height">32dp</item>
     </style>
     <style name="Theme.KiloMote" parent="android:Theme.DeviceDefault.NoActionBar">
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:statusBarColor">#000000</item>
-        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowBackground">@color/bg_base</item>
+        <item name="android:statusBarColor">@color/bg_base</item>
+        <item name="android:navigationBarColor">@color/bg_base</item>
     </style>
 </resources>

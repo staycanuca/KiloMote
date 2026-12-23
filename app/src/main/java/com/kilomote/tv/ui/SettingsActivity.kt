@@ -25,6 +25,15 @@ class SettingsActivity : Activity() {
     private val prefs by lazy { getSharedPreferences("webos", Context.MODE_PRIVATE) }
     private val client by lazy { WebOsClient(this) }
 
+    companion object {
+        const val EXTRA_PICK_SHORTCUTS = "pick_shortcuts"
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_PICK_SHORTCUTS, false)) pickAppShortcuts()
+    }
+
     override fun onResume() {
         super.onResume()
         render()
@@ -123,10 +132,6 @@ class SettingsActivity : Activity() {
 
         section("Remote")
         cardGroup {
-            toggleRow(this, "Channel buttons instead of brightness", null, prefs.getBoolean("use_channel_bar", false)) {
-                prefs.edit().putBoolean("use_channel_bar", it).apply()
-            }
-            addView(divider())
             toggleRow(this, "Touchpad instead of D-pad", "Pointer pad in the center", prefs.getBoolean("touchpad_instead_of_dpad", false)) {
                 prefs.edit().putBoolean("touchpad_instead_of_dpad", it).apply()
             }
@@ -149,7 +154,7 @@ class SettingsActivity : Activity() {
             }
             if (Build.VERSION.SDK_INT >= 31) {
                 addView(divider())
-                toggleRow(this, "Dynamic M3 Color", "Match wallpaper accent", prefs.getBoolean(KiloMoteTheme.PREF_DYNAMIC, true)) {
+                toggleRow(this, "Dynamic M3 Color", "Match wallpaper accent", prefs.getBoolean(KiloMoteTheme.PREF_DYNAMIC, KiloMoteTheme.DYNAMIC_DEFAULT)) {
                     prefs.edit().putBoolean(KiloMoteTheme.PREF_DYNAMIC, it).apply()
                     recreate()
                 }
@@ -198,7 +203,7 @@ class SettingsActivity : Activity() {
                     .setPositiveButton("Save") { _, _ ->
                         val selected = apps.filter { it.id in current }.map { AppShortcuts.Shortcut(it.id, it.title) }
                         AppShortcuts.set(prefs, selected)
-                        render()
+                        if (intent.getBooleanExtra(EXTRA_PICK_SHORTCUTS, false)) finish() else render()
                     }
                     .setNegativeButton("Cancel", null)
                     .show()

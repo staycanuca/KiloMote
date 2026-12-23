@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             RemoteScreen(
                 palette = palette,
-                dynamicColor = prefs.getBoolean(KiloMoteTheme.PREF_DYNAMIC, true),
+                dynamicColor = prefs.getBoolean(KiloMoteTheme.PREF_DYNAMIC, KiloMoteTheme.DYNAMIC_DEFAULT),
                 hasTv = tvPresent,
                 onNavigate = ::navigate,
                 onAddTv = ::openSetup,
@@ -152,17 +152,19 @@ class MainActivity : ComponentActivity() {
                 isScreenOff = screenOff,
                 volume = currentVol,
                 brightness = currentBrt,
-                useChannelBar = prefs.getBoolean("use_channel_bar", false),
                 startWithTouchpad = prefs.getBoolean("touchpad_instead_of_dpad", false),
                 shortcuts = AppShortcuts.get(prefs),
                 onPower = ::onPowerTap,
                 onSelectTv = ::showTvSwitcher,
                 onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
+                onEditFavourites = {
+                    if (!hasTv) openSetup()
+                    else startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_PICK_SHORTCUTS, true))
+                },
                 onLaunchApp = { id -> Thread { client.launchApp(id) }.start() },
                 onSendKey = ::sendKey,
                 onPointerMove = { dx, dy -> pointerExecutor.execute { client.pointerMove(dx, dy) } },
                 onPointerClick = { pointerExecutor.execute { client.pointerClick() } },
-                onVolumeChange = { changeLevel(true, it) },
                 onBrightnessChange = { changeLevel(false, it) },
                 onBrightnessUnavailable = {
                     updateLevel(false, null)

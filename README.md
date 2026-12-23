@@ -7,9 +7,11 @@ One Android app for LG webOS TVs that combines:
 
 ## Navigation
 
-The **remote is the home screen**. Its bottom bar has four destinations: **Remote · Cast · Drive · Settings**. Cast, Drive and Settings open the caster's screens, and **Remote** (or Back) returns to the remote.
+The **remote is the home screen**. Its bottom bar switches the control pad (**Remote · Touchpad · Numbers**) and opens the caster (**Cast · Drive**). The gear in the top bar opens *Remote settings* or *Cast & app settings*. In the caster, the **Remote** tab returns to the remote.
 
-The remote uses Material 3 with dynamic color on Android 12+. Use the segmented control to switch between the D-pad, the touchpad and the number pad. Under the pad are the Back, Home, Input, Keyboard and More keys, the volume rocker with mute, the brightness rocker (or the channel rocker), and the media keys. **More** opens a sheet with the TV menu, picture and sound modes, audio output, screen off, a message to the TV, and the color keys. Volume and D-pad keys repeat while held, and you can drag across a rocker to set an exact level.
+Layout, top to bottom: the TV picker pill with its connection status, power and settings; the volume rocker on the left, the round D-pad (or touchpad or number pad) in the middle, and mute plus channel up and down on the right; the Back, Home, Menu and Exit keys; the Input, Type, Info and More keys; the media keys; and a **Favourites** grid of TV apps (**+** edits it). **More** opens a sheet with picture and sound modes, audio output, screen off, a message to the TV, the guide, the color keys and brightness. Volume, channel and D-pad keys repeat while held.
+
+Both parts share one blue Material 3 palette (`BrandColors` in `RemoteScreen.kt`, `res/values/colors.xml` for the caster). Wallpaper-based dynamic color is off by default; turning it on in Remote settings recolors only the remote.
 
 ## How the two halves fit together
 

@@ -239,7 +239,7 @@
                         android:valueTo="1"
                         app:thumbColor="@color/fg_primary"
                         app:thumbRadius="7dp"
-                        app:trackColorActive="@color/accent_crimson"
+                        app:trackColorActive="@color/accent_primary"
                         app:trackColorInactive="@color/bg_input" />
 
                     <LinearLayout
@@ -306,7 +306,7 @@
                             android:layout_marginHorizontal="10dp"
                             android:clickable="true"
                             android:focusable="true"
-                            app:cardBackgroundColor="@color/accent_crimson"
+                            app:cardBackgroundColor="@color/accent_primary"
                             app:cardCornerRadius="25dp"
                             app:cardElevation="0dp">
 
@@ -316,7 +316,7 @@
                                 android:layout_height="24dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_play"
-                                app:tint="@color/fg_primary" />
+                                app:tint="@color/on_accent" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <com.google.android.material.button.MaterialButton

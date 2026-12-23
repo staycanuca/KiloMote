@@ -379,7 +379,7 @@ class GoogleDriveClient {
         return """<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">$refreshTag
             <style>body{background:#0B0E14;color:#F8FAFC;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center}
             .card{background:#121722;border:1px solid #273248;border-radius:18px;padding:28px;max-width:380px}
-            a{display:inline-block;margin-top:18px;padding:12px 20px;background:#E11D48;color:#fff;text-decoration:none;border-radius:12px;font-weight:bold}</style>
+            a{display:inline-block;margin-top:18px;padding:12px 20px;background:#2B5BB5;color:#fff;text-decoration:none;border-radius:12px;font-weight:bold}</style>
             </head><body><div class="card"><h2>$title</h2><p>$msg</p><a href="lgcast://oauth-done">Open LG Cast Player</a></div></body></html>"""
     }
 }

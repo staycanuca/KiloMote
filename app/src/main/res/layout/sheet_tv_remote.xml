@@ -89,7 +89,7 @@
             android:layout_width="0dp"
             android:layout_height="42dp"
             android:layout_weight="1.5"
-            android:backgroundTint="@color/accent_crimson"
+            android:backgroundTint="@color/accent_primary"
             android:ellipsize="end"
             android:insetTop="0dp"
             android:insetBottom="0dp"
@@ -98,7 +98,7 @@
             android:paddingHorizontal="10dp"
             android:singleLine="true"
             android:text="Open TV SUB / Track Bar"
-            android:textColor="@color/fg_primary"
+            android:textColor="@color/on_accent"
             android:textSize="12sp" />
     </LinearLayout>
 

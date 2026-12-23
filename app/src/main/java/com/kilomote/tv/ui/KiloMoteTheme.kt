@@ -32,30 +32,32 @@ object KiloMoteTheme {
 
     const val PREF_LIGHT = "theme_light"
     const val PREF_DYNAMIC = "theme_dynamic"
+    /** Off by default so the remote matches the Cast screens' brand colours. */
+    const val DYNAMIC_DEFAULT = false
 
     fun palette(context: Context): Palette {
         val prefs = context.getSharedPreferences("webos", Context.MODE_PRIVATE)
         val isLight = prefs.getBoolean(PREF_LIGHT, false)
-        val useDynamic = prefs.getBoolean(PREF_DYNAMIC, true) && Build.VERSION.SDK_INT >= 31
+        val useDynamic = prefs.getBoolean(PREF_DYNAMIC, DYNAMIC_DEFAULT) && Build.VERSION.SDK_INT >= 31
 
         val accent = if (useDynamic && Build.VERSION.SDK_INT >= 31) {
             context.getColor(
                 if (isLight) android.R.color.system_accent1_600 else android.R.color.system_accent1_200
             )
         } else {
-            if (isLight) 0xFF00695B.toInt() else 0xFF8DE5CD.toInt()
+            if (isLight) 0xFF2B5BB5.toInt() else 0xFFA8C7FA.toInt()
         }
 
-        val onAccent = if (isLight) Color.WHITE else 0xFF09251C.toInt()
+        val onAccent = if (isLight) Color.WHITE else 0xFF0A305F.toInt()
 
         return if (isLight) {
             Palette(
                 isDark = false,
-                bg = 0xFFF2F6F4.toInt(),
+                bg = 0xFFF4F6FA.toInt(),
                 surface = 0xFFFFFFFF.toInt(),
-                surfaceHigh = 0xFFDCEAE5.toInt(),
-                ink = 0xFF102921.toInt(),
-                inkMuted = 0xFF4F665D.toInt(),
+                surfaceHigh = 0xFFE3E8F0.toInt(),
+                ink = 0xFF151B26.toInt(),
+                inkMuted = 0xFF4A5568.toInt(),
                 accent = accent,
                 onAccent = onAccent,
                 danger = 0xFFD32F2F.toInt(),
@@ -65,11 +67,11 @@ object KiloMoteTheme {
         } else {
             Palette(
                 isDark = true,
-                bg = Color.BLACK,
-                surface = 0xFF14221E.toInt(),
-                surfaceHigh = 0xFF263A33.toInt(),
+                bg = 0xFF0B0E14.toInt(),
+                surface = 0xFF121722.toInt(),
+                surfaceHigh = 0xFF1F293D.toInt(),
                 ink = Color.WHITE,
-                inkMuted = 0xFFACC2B7.toInt(),
+                inkMuted = 0xFF94A3B8.toInt(),
                 accent = accent,
                 onAccent = onAccent,
                 danger = 0xFFFFA598.toInt(),
