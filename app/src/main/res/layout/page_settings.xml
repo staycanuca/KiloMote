@@ -21,7 +21,7 @@
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.08"
             android:text="TV &amp; PLAYBACK"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/accent_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -317,7 +317,7 @@
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.08"
             android:text="STREAMING PROXY"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/accent_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -514,7 +514,7 @@
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.08"
             android:text="OFFLINE DISK CACHE"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/accent_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -748,7 +748,7 @@
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.08"
             android:text="LG DEVELOPER MODE"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/accent_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -948,7 +948,7 @@
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.08"
             android:text="BACKGROUND &amp; DIAGNOSTICS"
-            android:textColor="@color/accent_cyan"
+            android:textColor="@color/accent_primary"
             android:textSize="11sp"
             android:textStyle="bold" />
 

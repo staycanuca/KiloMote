@@ -27,6 +27,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
@@ -132,6 +133,7 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("UnspecifiedRegisterReceiverFlag")
     override fun onCreate(savedInstanceState: Bundle?) {
+        applyRemoteTheme()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -159,6 +161,21 @@ class MainActivity : AppCompatActivity() {
         applyRequestedTab(intent)
     }
 
+    /**
+     * The Cast screens follow the remote's "Light Theme" setting so both halves of the app
+     * share one look. The remote stores it in the shared "webos" prefs under "theme_light";
+     * here we translate that into AppCompat's night mode before the UI is inflated. onResume
+     * re-checks it, so returning from the remote after a theme change re-themes the activity.
+     */
+    private fun applyRemoteTheme() {
+        val light = getSharedPreferences("webos", Context.MODE_PRIVATE)
+            .getBoolean("theme_light", false)
+        val mode = if (light) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
+        if (AppCompatDelegate.getDefaultNightMode() != mode) {
+            AppCompatDelegate.setDefaultNightMode(mode)
+        }
+    }
+
     /** Tab requested by the remote's bottom navigation ("cast", "drive" or "settings"). */
     private fun applyRequestedTab(intent: Intent?) {
         val id = when (intent?.getStringExtra(EXTRA_TAB)) {
@@ -174,6 +191,13 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         runCatching { unregisterReceiver(exitReceiver) }
         super.onDestroy()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Re-apply in case the remote changed the theme while we were away; a real change
+        // recreates this activity via AppCompat.
+        applyRemoteTheme()
     }
 
     override fun onNewIntent(intent: Intent) {

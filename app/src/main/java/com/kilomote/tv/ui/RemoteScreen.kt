@@ -132,12 +132,14 @@ fun RemoteScreen(
     isConnected: Boolean,
     isScreenOff: Boolean,
     volume: Int?,
+    muted: Boolean,
     brightness: Int?,
     startWithTouchpad: Boolean,
     shortcuts: List<AppShortcuts.Shortcut>,
     onNavigate: (AppDestination) -> Unit,
     onAddTv: () -> Unit,
     onPower: () -> Unit,
+    onReconnect: () -> Unit,
     onSelectTv: () -> Unit,
     onSettings: () -> Unit,
     onEditFavourites: () -> Unit,
@@ -199,11 +201,14 @@ fun RemoteScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (!hasTv) NoTvCard(onAddTv)
+                else if (!isConnected) OfflineCard(status, onReconnect)
 
                 ControlCluster(
                     padMode = padMode,
                     volume = volume,
+                    muted = muted,
                     onSendKey = onSendKey,
+                    onMute = { onSendKey("MUTE") },
                     onPointerMove = onPointerMove,
                     onPointerClick = onPointerClick,
                     onChannelUp = onChannelUp,
@@ -416,6 +421,28 @@ private fun RowScope.NavItem(icon: Int, label: String, selected: Boolean, onClic
 }
 
 @Composable
+private fun OfflineCard(status: String, onReconnect: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val tap = rememberTap()
+    Surface(shape = RoundedCornerShape(24.dp), color = colors.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(start = 20.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("TV not reachable", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    status, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+            }
+            Button(onClick = { tap(); onReconnect() }) { Text("Reconnect") }
+        }
+    }
+}
+
+@Composable
 private fun NoTvCard(onAddTv: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(shape = RoundedCornerShape(24.dp), color = colors.primaryContainer, modifier = Modifier.fillMaxWidth()) {
@@ -477,7 +504,9 @@ private fun Modifier.repeatingPress(
 private fun ControlCluster(
     padMode: PadMode,
     volume: Int?,
+    muted: Boolean,
     onSendKey: (String) -> Unit,
+    onMute: () -> Unit,
     onPointerMove: (Int, Int) -> Unit,
     onPointerClick: () -> Unit,
     onChannelUp: () -> Unit,
@@ -527,7 +556,13 @@ private fun ControlCluster(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
-                CircleKey(R.drawable.km_ic_mute, "Mute", size = 56.dp) { onSendKey("MUTE") }
+                CircleKey(
+                    if (muted) R.drawable.km_ic_mute else R.drawable.km_ic_volume,
+                    if (muted) "Unmute" else "Mute",
+                    size = 56.dp,
+                    tint = if (muted) MaterialTheme.colorScheme.error else Color.Unspecified,
+                    onClick = onMute
+                )
                 RepeatCircleKey(R.drawable.km_ic_chevron, 90f, "Channel up") { tap(); onChannelUp() }
                 RepeatCircleKey(R.drawable.km_ic_chevron, 270f, "Channel down") { tap(); onChannelDown() }
             }

@@ -54,3 +54,21 @@ You need JDK 17 and Android SDK Platform 36 with Build-Tools 35. Point `local.pr
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. For a signed release, set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`, then run `./gradlew assembleRelease`.
 
 Requires Android 8.0 (API 26) or later.
+
+## Desktop (Windows) remote
+
+The `desktop/` folder is a separate Compose Desktop project that reuses the
+remote's network core (webOS SSAP over WebSocket) as a Windows remote — pairing,
+D-pad/touchpad/numbers, volume, media keys, favourites, TV discovery and
+wake-on-LAN. See [desktop/README.md](desktop/README.md) for how to run/test/package it.
+
+```powershell
+# from the repo root, with a JDK 17+ on PATH / JAVA_HOME
+.\gradlew.bat -p desktop run          # run
+.\gradlew.bat -p desktop test         # unit tests
+.\gradlew.bat -p desktop createDistributable   # standalone app folder (no Java needed)
+```
+
+The desktop app stores TVs and pairing keys in `%APPDATA%\KiloMote\config.json`.
+The Android app and the desktop app do not share pairing state — each pairs with
+the TV separately (the TV shows a prompt on first use from each app).

@@ -53,6 +53,17 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease
 
+      - name: Verify release APK signature
+        if: env.KEYSTORE_PATH != ''
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -n1)
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/35.0.0/apksigner)
+          echo "Verifying $APK"
+          # Fail the build if the release APK is not properly signed (v2 scheme required on modern Android).
+          "$APKSIGNER" verify --verbose "$APK"
+          echo "Signing certificate (this SHA-256 must be identical on every release):"
+          "$APKSIGNER" verify --print-certs "$APK" | grep -i "SHA-256"
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

@@ -1,31 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- M3 Dark Tonal Surface Hierarchy -->
-    <color name="bg_base">#0B0E14</color>
-    <color name="bg_surface">#121722</color>
-    <color name="bg_card">#182030</color>
-    <color name="bg_card_elevated">#1F293D</color>
-    <color name="bg_input">#253047</color>
-    <color name="border_subtle">#273248</color>
-    <color name="divider_subtle">#1E2738</color>
+    <!-- Light palette (matches KiloMoteTheme light palette). The dark palette lives in
+         values-night/colors.xml; the DayNight theme picks the right set, and the Cast
+         screens follow the remote's "Light Theme" setting via AppCompatDelegate night mode. -->
+
+    <!-- Surface hierarchy -->
+    <color name="bg_base">#F4F6FA</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_card">#EEF1F6</color>
+    <color name="bg_card_elevated">#E3E8F0</color>
+    <color name="bg_input">#E9EDF4</color>
+    <color name="border_subtle">#C6CCD8</color>
+    <color name="divider_subtle">#DCE2EC</color>
 
     <!-- Text Hierarchy -->
-    <color name="fg_primary">#F8FAFC</color>
-    <color name="fg_secondary">#CBD5E1</color>
-    <color name="fg_muted">#94A3B8</color>
+    <color name="fg_primary">#151B26</color>
+    <color name="fg_secondary">#334155</color>
+    <color name="fg_muted">#4A5568</color>
 
     <!-- Accents & Status -->
-    <color name="accent_primary">#A8C7FA</color>
-    <color name="on_accent">#0A305F</color>
+    <color name="accent_primary">#2B5BB5</color>
+    <color name="on_accent">#FFFFFF</color>
     <color name="accent_primary_light">#D3E3FD</color>
-    <color name="accent_primary_container">#1E3A5F</color>
+    <color name="accent_primary_container">#D3E3FD</color>
     <color name="launcher_bg">#2B5BB5</color>
-    <color name="accent_cyan">#38BDF8</color>
-    <color name="accent_cyan_container">#162C3D</color>
-    <color name="status_green">#22C55E</color>
-    <color name="status_amber">#F59E0B</color>
+    <color name="accent_cyan">#0369A1</color>
+    <color name="accent_cyan_container">#D6EEFB</color>
+    <color name="status_green">#2E7D32</color>
+    <color name="status_amber">#B45309</color>
 
     <!-- Playing Highlight -->
-    <color name="playing_row">#16243A</color>
-    <color name="playing_text">#D3E3FD</color>
+    <color name="playing_row">#E3EDFB</color>
+    <color name="playing_text">#1E3A5F</color>
 </resources>

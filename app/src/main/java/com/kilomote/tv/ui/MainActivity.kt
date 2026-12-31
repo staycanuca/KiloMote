@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
     private var tvOn by mutableStateOf(false)
     private var screenOff by mutableStateOf(false)
     private var currentVol by mutableStateOf<Int?>(null)
+    private var muted by mutableStateOf(false)
     private var currentBrt by mutableStateOf<Int?>(null)
     private var connectionStatus by mutableStateOf("Connecting…")
     @Volatile private var sessionGeneration = 0
@@ -130,6 +131,21 @@ class MainActivity : ComponentActivity() {
         stopWatchingVol?.invoke(); stopWatchingVol = null
     }
 
+    /** Manual reconnect (the "Reconnect" button shown when the TV is offline). Drops the old
+     *  session's watchers and probes the TV again. */
+    private fun reconnect() {
+        sessionGeneration++
+        stopWatching?.invoke(); stopWatching = null
+        stopWatchingFg?.invoke(); stopWatchingFg = null
+        stopWatchingVol?.invoke(); stopWatchingVol = null
+        currentVol = null
+        currentBrt = null
+        muted = false
+        connectionStatus = "Connecting…"
+        client.resetConnection()
+        refreshConnection()
+    }
+
     private fun buildUi() {
         val palette = KiloMoteTheme.palette(this)
         KiloMoteTheme.applySystemBars(this, palette, padInsets = false)
@@ -151,10 +167,12 @@ class MainActivity : ComponentActivity() {
                 isConnected = tvOn,
                 isScreenOff = screenOff,
                 volume = currentVol,
+                muted = muted,
                 brightness = currentBrt,
                 startWithTouchpad = prefs.getBoolean("touchpad_instead_of_dpad", false),
                 shortcuts = AppShortcuts.get(prefs),
                 onPower = ::onPowerTap,
+                onReconnect = ::reconnect,
                 onSelectTv = ::showTvSwitcher,
                 onSettings = { startActivity(Intent(this, SettingsActivity::class.java)) },
                 onEditFavourites = {
@@ -217,11 +235,15 @@ class MainActivity : ComponentActivity() {
                 updatePresenceUi(presence)
                 updateLevel(true, state?.volume)
                 updateLevel(false, state?.brightness)
+                muted = state?.muted ?: false
                 stopWatching = client.watchPower { live -> uiHandler.post {
                     if (generation == sessionGeneration) updatePresenceUi(live)
                 } }
                 stopWatchingVol = client.watchVolume { live -> uiHandler.post {
-                    if (generation == sessionGeneration) updateLevel(true, live.volume)
+                    if (generation == sessionGeneration) {
+                        updateLevel(true, live.volume)
+                        muted = live.muted
+                    }
                 } }
             }
             val titles = if (online) client.listApps().associate { it.id to it.title } else emptyMap()
@@ -272,6 +294,7 @@ class MainActivity : ComponentActivity() {
         if (presence !is WebOsClient.Presence.On) {
             updateLevel(true, null)
             updateLevel(false, null)
+            muted = false
         }
         connectionStatus = when (presence) {
             is WebOsClient.Presence.On -> foregroundTitle ?: "Connected"

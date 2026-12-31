@@ -43,3 +43,6 @@ app/build/
 .idea/
 local.properties
 .DS_Store
+
+# Internal review docs (not published)
+semantic-review/
