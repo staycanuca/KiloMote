@@ -5,6 +5,8 @@
 <p align="center">A 78 KiB Android remote for LG webOS TVs. Pair over Wi-Fi and control your TV from your phone.</p>
 <p align="center"><a href="#pair-your-tv">Pair your TV</a> · <a href="#controls">Controls</a> · <a href="#build-and-test">Build and test</a></p>
 
+<p align="center"><strong>This fork modernizes the remote screen with Jetpack Compose and Material 3, while keeping the existing LG webOS connection, discovery, pairing, and remote features.</strong></p>
+
 <p align="center">
   <a href="docs/screenshots/dpad.png"><img src="docs/screenshots/dpad.png" width="224" alt="Dark remote with directional pad, OK button, and volume and brightness sliders"></a>
   <a href="docs/screenshots/touchpad.png"><img src="docs/screenshots/touchpad.png" width="224" alt="Light remote with circular touchpad and the same navigation controls"></a>
